@@ -3,80 +3,58 @@
 ========================================= */
 
 const startScreen =
-    document.getElementById(
-        "startScreen"
-    );
+    document.getElementById("startScreen");
 
 const startBtn =
-    document.getElementById(
-        "startBtn"
-    );
+    document.getElementById("startBtn");
 
 const gameOverScreen =
-    document.getElementById(
-        "gameOverScreen"
-    );
+    document.getElementById("gameOverScreen");
 
 const restartBtn =
-    document.getElementById(
-        "restartBtn"
-    );
+    document.getElementById("restartBtn");
 
 const pauseBtn =
-    document.getElementById(
-        "pauseBtn"
-    );
+    document.getElementById("pauseBtn");
+
+const quitBtn =
+    document.getElementById("quitBtn");
 
 const pauseScreen =
-    document.getElementById(
-        "pauseScreen"
-    );
+    document.getElementById("pauseScreen");
 
 const resumeBtn =
-    document.getElementById(
-        "resumeBtn"
-    );
+    document.getElementById("resumeBtn");
 
 const road =
-    document.getElementById(
-        "road"
-    );
+    document.getElementById("road");
 
 const player =
-    document.getElementById(
-        "player"
-    );
+    document.getElementById("player");
 
+
+/* HUD */
 
 const speedText =
-    document.getElementById(
-        "speed"
-    );
+    document.getElementById("speed");
 
 const timeText =
-    document.getElementById(
-        "time"
-    );
+    document.getElementById("time");
 
 const scoreText =
-    document.getElementById(
-        "score"
-    );
+    document.getElementById("score");
 
 const distanceText =
-    document.getElementById(
-        "distance"
-    );
+    document.getElementById("distance");
+
+
+/* FINAL RESULTS */
 
 const finalScore =
-    document.getElementById(
-        "finalScore"
-    );
+    document.getElementById("finalScore");
 
 const finalDistance =
-    document.getElementById(
-        "finalDistance"
-    );
+    document.getElementById("finalDistance");
 
 
 /* =========================================
@@ -85,21 +63,13 @@ const finalDistance =
 
 const enemies = [
 
-    document.getElementById(
-        "enemy1"
-    ),
+    document.getElementById("enemy1"),
 
-    document.getElementById(
-        "enemy2"
-    ),
+    document.getElementById("enemy2"),
 
-    document.getElementById(
-        "enemy3"
-    ),
+    document.getElementById("enemy3"),
 
-    document.getElementById(
-        "enemy4"
-    )
+    document.getElementById("enemy4")
 
 ];
 
@@ -125,25 +95,16 @@ let gameTime = 0;
    PLAYER POSITION
 ========================================= */
 
-/*
-   X = left / right
-
-   Y = up / down
-
-   Percentage is relative
-   to the road.
-*/
-
 let playerX = 50;
 
 let playerY = 78;
 
 
-/* =========================================
-   PLAYER SPEED
-========================================= */
+/*
+   FAST STEERING
+*/
 
-const moveAmount = 2.5;
+const moveAmount = 6;
 
 
 /* =========================================
@@ -154,7 +115,6 @@ startBtn.addEventListener(
     "click",
     startGame
 );
-
 
 restartBtn.addEventListener(
     "click",
@@ -176,20 +136,19 @@ function startGame() {
 
     gameTime = 0;
 
-
     playerX = 50;
 
     playerY = 78;
 
 
+    /* Hide screens */
+
     startScreen.style.display =
         "none";
-
 
     gameOverScreen.classList.remove(
         "show"
     );
-
 
     pauseScreen.classList.remove(
         "show"
@@ -200,21 +159,16 @@ function startGame() {
         "❚❚";
 
 
-    road.classList.add(
-        "racing"
-    );
+    /* Reset player */
 
+    player.style.transform =
+        "translateX(-50%)";
 
-    /*
-       Reset player
-    */
 
     updatePlayer();
 
 
-    /*
-       Reset enemy positions
-    */
+    /* Reset enemies */
 
     resetEnemies();
 
@@ -227,10 +181,6 @@ function startGame() {
 
 function resetEnemies() {
 
-    /*
-       3 lanes
-    */
-
     const lanes = [
         33,
         50,
@@ -239,34 +189,30 @@ function resetEnemies() {
 
 
     /*
-       Important:
-
-       Enemy cars start far above
-       the screen.
-
-       So no immediate collision.
+       Enemy cars are placed
+       far away from player.
     */
 
     const positions = [
 
         {
             lane: 0,
-            y: -250
+            y: -300
         },
 
         {
             lane: 2,
-            y: -600
+            y: -750
         },
 
         {
             lane: 1,
-            y: -950
+            y: -1200
         },
 
         {
             lane: 0,
-            y: -1350
+            y: -1650
         }
 
     ];
@@ -301,16 +247,13 @@ function resetEnemies() {
 
 
 /* =========================================
-   UPDATE PLAYER
+   PLAYER POSITION
 ========================================= */
 
 function updatePlayer() {
 
     /*
-       Keep car inside road.
-
-       Road usable area:
-       23% to 77%
+       Keep player inside road.
     */
 
     playerX =
@@ -324,10 +267,7 @@ function updatePlayer() {
 
 
     /*
-       Up/down limit.
-
-       Player can move
-       almost entire road.
+       Up/down movement.
     */
 
     playerY =
@@ -344,13 +284,6 @@ function updatePlayer() {
         playerX + "%";
 
 
-    /*
-       Convert Y to bottom.
-
-       This makes ↑ move upward
-       and ↓ move downward.
-    */
-
     player.style.bottom =
         (100 - playerY) + "%";
 
@@ -358,7 +291,7 @@ function updatePlayer() {
 
 
 /* =========================================
-   KEYBOARD
+   KEYBOARD CONTROLS
 ========================================= */
 
 document.addEventListener(
@@ -370,6 +303,24 @@ document.addEventListener(
             paused
         ) {
             return;
+        }
+
+
+        /*
+           Prevent page scrolling
+        */
+
+        if (
+            [
+                "ArrowUp",
+                "ArrowDown",
+                "ArrowLeft",
+                "ArrowRight"
+            ].includes(event.key)
+        ) {
+
+            event.preventDefault();
+
         }
 
 
@@ -400,16 +351,14 @@ document.addEventListener(
 
                 playerY -= moveAmount;
 
-                /*
-                   Increase speed
-                */
-
                 speed += 2;
 
                 if (
                     speed > 160
                 ) {
+
                     speed = 160;
+
                 }
 
                 break;
@@ -421,16 +370,14 @@ document.addEventListener(
 
                 playerY += moveAmount;
 
-                /*
-                   Brake
-                */
-
                 speed -= 4;
 
                 if (
                     speed < 25
                 ) {
+
                     speed = 25;
+
                 }
 
                 break;
@@ -445,32 +392,24 @@ document.addEventListener(
 
 
 /* =========================================
-   MOBILE CONTROL
+   MOBILE BUTTONS
 ========================================= */
 
 const leftBtn =
-    document.getElementById(
-        "leftBtn"
-    );
+    document.getElementById("leftBtn");
 
 const rightBtn =
-    document.getElementById(
-        "rightBtn"
-    );
+    document.getElementById("rightBtn");
 
 const upBtn =
-    document.getElementById(
-        "upBtn"
-    );
+    document.getElementById("upBtn");
 
 const downBtn =
-    document.getElementById(
-        "downBtn"
-    );
+    document.getElementById("downBtn");
 
 
 /* =========================================
-   CONTROL FUNCTION
+   MOBILE CONTROL
 ========================================= */
 
 function control(
@@ -498,7 +437,7 @@ function control(
 
 
     /*
-       Touch
+       Touch support
     */
 
     button.addEventListener(
@@ -527,60 +466,68 @@ function control(
 }
 
 
-/* =========================================
-   BUTTON ACTIONS
-========================================= */
+/* LEFT */
 
 control(
     leftBtn,
     function() {
 
-        playerX -= 4;
+        playerX -= 8;
 
     }
 );
 
+
+/* RIGHT */
 
 control(
     rightBtn,
     function() {
 
-        playerX += 4;
+        playerX += 8;
 
     }
 );
 
 
+/* UP */
+
 control(
     upBtn,
     function() {
 
-        playerY -= 4;
+        playerY -= 5;
 
         speed += 3;
 
         if (
             speed > 160
         ) {
+
             speed = 160;
+
         }
 
     }
 );
 
 
+/* DOWN */
+
 control(
     downBtn,
     function() {
 
-        playerY += 4;
+        playerY += 5;
 
         speed -= 5;
 
         if (
             speed < 25
         ) {
+
             speed = 25;
+
         }
 
     }
@@ -613,9 +560,6 @@ pauseBtn.addEventListener(
             pauseBtn.textContent =
                 "▶";
 
-            road.style.animationPlayState =
-                "paused";
-
         } else {
 
             pauseScreen.classList.remove(
@@ -624,9 +568,6 @@ pauseBtn.addEventListener(
 
             pauseBtn.textContent =
                 "❚❚";
-
-            road.style.animationPlayState =
-                "running";
 
         }
 
@@ -647,6 +588,102 @@ resumeBtn.addEventListener(
         pauseScreen.classList.remove(
             "show"
         );
+
+        pauseBtn.textContent =
+            "❚❚";
+
+    }
+);
+
+
+/* =========================================
+   QUIT GAME
+========================================= */
+
+quitBtn.addEventListener(
+    "click",
+    function() {
+
+        /*
+           Stop game
+        */
+
+        gameRunning = false;
+
+        paused = false;
+
+
+        /*
+           Hide other screens
+        */
+
+        pauseScreen.classList.remove(
+            "show"
+        );
+
+        gameOverScreen.classList.remove(
+            "show"
+        );
+
+
+        /*
+           Reset values
+        */
+
+        speed = 45;
+
+        score = 0;
+
+        distance = 0;
+
+        gameTime = 0;
+
+        playerX = 50;
+
+        playerY = 78;
+
+
+        /*
+           Reset HUD
+        */
+
+        speedText.textContent =
+            "0";
+
+        scoreText.textContent =
+            "0";
+
+        distanceText.textContent =
+            "0.00";
+
+        timeText.textContent =
+            "00:00";
+
+
+        /*
+           Reset player
+        */
+
+        player.style.transform =
+            "translateX(-50%)";
+
+
+        updatePlayer();
+
+
+        /*
+           Reset enemies
+        */
+
+        resetEnemies();
+
+
+        /*
+           Show START screen
+        */
+
+        startScreen.style.display =
+            "flex";
 
         pauseBtn.textContent =
             "❚❚";
@@ -729,8 +766,7 @@ function gameLoop() {
 
 
             /*
-               Enemy comes towards
-               player.
+               Enemy cars move down
             */
 
             y +=
@@ -747,17 +783,17 @@ function gameLoop() {
             ) {
 
                 /*
-                   Send far away again.
+                   Put enemy far above
                 */
 
                 y =
-                    -300 -
+                    -400 -
                     Math.random() *
-                    900;
+                    1000;
 
 
                 /*
-                   Choose random lane.
+                   Random lane
                 */
 
                 const lane =
@@ -783,7 +819,8 @@ function gameLoop() {
 
 
                 /*
-                   Passing car gives score.
+                   Passing enemy
+                   gives bonus
                 */
 
                 score += 100;
@@ -800,7 +837,7 @@ function gameLoop() {
 
 
             /*
-               Check crash
+               Check collision
             */
 
             checkCollision(
@@ -835,11 +872,13 @@ function checkCollision(
 
 
     /*
-       Extra padding makes
-       collision more realistic.
+       Collision padding.
+
+       Car ko bilkul touch karne
+       par hi crash hoga.
     */
 
-    const padding = 9;
+    const padding = 8;
 
 
     const collision =
@@ -898,18 +937,17 @@ function crashGame() {
     gameRunning = false;
 
 
-    road.classList.remove(
-        "racing"
-    );
-
-
     /*
-       Small crash effect
+       Crash rotation
     */
 
     player.style.transform =
         "translateX(-50%) rotate(-12deg)";
 
+
+    /*
+       Show Game Over
+    */
 
     setTimeout(
         function() {
@@ -932,7 +970,7 @@ function crashGame() {
                 "translateX(-50%)";
 
         },
-        300
+        250
     );
 
 }
@@ -982,7 +1020,7 @@ setInterval(
 
 
 /* =========================================
-   START LOOP
+   START GAME LOOP
 ========================================= */
 
 requestAnimationFrame(

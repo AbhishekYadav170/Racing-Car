@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta
@@ -16,48 +15,32 @@
         rel="stylesheet"
         href="style.css"
     >
-
 </head>
-
 
 <body>
 
-
 <div class="game">
 
-
-    <!-- =========================
-         TOP HUD
-    ========================== -->
-
+    <!-- TOP HUD -->
     <div class="top-bar">
 
         <div class="stat">
             <span>TIME</span>
-            <strong id="time">
-                00:00
-            </strong>
+            <strong id="time">00:00</strong>
         </div>
-
 
         <div class="stat">
             <span>SPEED</span>
-
             <strong>
                 <b id="speed">0</b>
                 <small>KM/H</small>
             </strong>
         </div>
 
-
         <div class="stat">
             <span>SCORE</span>
-
-            <strong id="score">
-                0
-            </strong>
+            <strong id="score">0</strong>
         </div>
-
 
         <button
             id="pauseBtn"
@@ -66,22 +49,23 @@
             ❚❚
         </button>
 
+        <button
+            id="quitBtn"
+            class="quit-btn"
+        >
+            ✕
+        </button>
+
     </div>
 
 
-
-    <!-- =========================
-         RACING WORLD
-    ========================== -->
-
+    <!-- RACING WORLD -->
     <div
         class="world"
         id="world"
     >
 
-
         <!-- LEFT GRASS -->
-
         <div class="grass left-grass">
 
             <span class="tree t1">🌳</span>
@@ -95,153 +79,110 @@
         </div>
 
 
-
-        <!-- =====================
-             ROAD
-        ====================== -->
-
+        <!-- ROAD -->
         <div
             class="road"
             id="road"
         >
 
-
-            <!-- RED WHITE CURBS -->
-
+            <!-- CURBS -->
             <div class="curb curb-left"></div>
-
             <div class="curb curb-right"></div>
 
-
-
             <!-- LANE MARKINGS -->
-
             <div class="lane lane-1"></div>
-
             <div class="lane lane-2"></div>
-
             <div class="lane lane-3"></div>
 
 
-
-            <!-- =================
-                 ENEMY CARS
-            ================== -->
-
+            <!-- ENEMY 1 -->
             <div
                 class="car enemy red"
                 id="enemy1"
             >
-
                 <div class="car-shape">
 
                     <div class="window front"></div>
-
                     <div class="window back"></div>
 
                     <div class="light left-light"></div>
-
                     <div class="light right-light"></div>
 
                 </div>
-
             </div>
 
 
-
+            <!-- ENEMY 2 -->
             <div
                 class="car enemy cyan"
                 id="enemy2"
             >
-
                 <div class="car-shape">
 
                     <div class="window front"></div>
-
                     <div class="window back"></div>
 
                     <div class="light left-light"></div>
-
                     <div class="light right-light"></div>
 
                 </div>
-
             </div>
 
 
-
+            <!-- ENEMY 3 -->
             <div
                 class="car enemy orange"
                 id="enemy3"
             >
-
                 <div class="car-shape">
 
                     <div class="window front"></div>
-
                     <div class="window back"></div>
 
                     <div class="light left-light"></div>
-
                     <div class="light right-light"></div>
 
                 </div>
-
             </div>
 
 
-
+            <!-- ENEMY 4 -->
             <div
                 class="car enemy green"
                 id="enemy4"
             >
-
                 <div class="car-shape">
 
                     <div class="window front"></div>
-
                     <div class="window back"></div>
 
                     <div class="light left-light"></div>
-
                     <div class="light right-light"></div>
 
                 </div>
-
             </div>
 
 
-
-            <!-- =================
-                 PLAYER CAR
-            ================== -->
-
+            <!-- PLAYER -->
             <div
                 class="car player"
                 id="player"
             >
-
                 <div class="car-shape">
 
                     <div class="window front"></div>
-
                     <div class="window back"></div>
 
                     <div class="light left-light"></div>
-
                     <div class="light right-light"></div>
 
                 </div>
-
             </div>
-
 
         </div>
 
 
-
         <!-- RIGHT GRASS -->
-
         <div class="grass right-grass">
 
             <span class="tree t8">🌳</span>
@@ -254,15 +195,10 @@
 
         </div>
 
-
     </div>
 
 
-
-    <!-- =========================
-         DISTANCE
-    ========================== -->
-
+    <!-- DISTANCE -->
     <div class="distance-box">
 
         <span>DISTANCE</span>
@@ -275,13 +211,8 @@
     </div>
 
 
-
-    <!-- =========================
-         MOBILE CONTROLS
-    ========================== -->
-
+    <!-- MOBILE CONTROLS -->
     <div class="controls">
-
 
         <button
             class="control"
@@ -290,14 +221,12 @@
             ←
         </button>
 
-
         <button
             class="control"
             id="upBtn"
         >
             ↑
         </button>
-
 
         <button
             class="control"
@@ -306,7 +235,6 @@
             ↓
         </button>
 
-
         <button
             class="control"
             id="rightBtn"
@@ -314,15 +242,10 @@
             →
         </button>
 
-
     </div>
 
 
-
-    <!-- =========================
-         START SCREEN
-    ========================== -->
-
+    <!-- START SCREEN -->
     <div
         class="screen start-screen"
         id="startScreen"
@@ -369,11 +292,7 @@
     </div>
 
 
-
-    <!-- =========================
-         PAUSE SCREEN
-    ========================== -->
-
+    <!-- PAUSE SCREEN -->
     <div
         class="screen pause-screen"
         id="pauseScreen"
@@ -397,11 +316,7 @@
     </div>
 
 
-
-    <!-- =========================
-         GAME OVER
-    ========================== -->
-
+    <!-- GAME OVER -->
     <div
         class="screen gameover-screen"
         id="gameOverScreen"
@@ -421,7 +336,6 @@
                 YOUR CAR CRASHED
             </p>
 
-
             <div class="result">
 
                 <div>
@@ -432,7 +346,6 @@
                     </strong>
                 </div>
 
-
                 <div>
                     <span>DISTANCE</span>
 
@@ -442,7 +355,6 @@
                 </div>
 
             </div>
-
 
             <button
                 id="restartBtn"
@@ -455,12 +367,9 @@
 
     </div>
 
-
 </div>
-
 
 <script src="script.js"></script>
 
 </body>
-
 </html>

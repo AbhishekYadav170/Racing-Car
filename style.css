@@ -4,12 +4,10 @@
     box-sizing: border-box;
 }
 
-
 html,
 body {
     width: 100%;
     height: 100%;
-
     overflow: hidden;
 
     font-family:
@@ -20,13 +18,7 @@ body {
     background: #292d35;
 }
 
-
-/* =================================
-   GAME
-================================= */
-
 .game {
-
     position: relative;
 
     width: 100vw;
@@ -40,12 +32,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    WORLD
-================================= */
+================================ */
 
 .world {
-
     position: absolute;
 
     top: 0;
@@ -64,12 +55,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    GRASS
-================================= */
+================================ */
 
 .grass {
-
     position: absolute;
 
     top: 0;
@@ -82,13 +72,11 @@ body {
     background-color: #4d9624;
 
     background-image:
-
         radial-gradient(
             circle,
             #37791a 0 3px,
             transparent 4px
         ),
-
         radial-gradient(
             circle,
             #6bad2d 0 2px,
@@ -102,23 +90,20 @@ body {
     z-index: 1;
 }
 
-
 .left-grass {
     left: 0;
 }
-
 
 .right-grass {
     right: 0;
 }
 
 
-/* =================================
+/* ================================
    ROAD
-================================= */
+================================ */
 
 .road {
-
     position: absolute;
 
     top: 0;
@@ -147,12 +132,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    ROAD TEXTURE
-================================= */
+================================ */
 
 .road::after {
-
     content: "";
 
     position: absolute;
@@ -162,7 +146,6 @@ body {
     pointer-events: none;
 
     background-image:
-
         radial-gradient(
             circle,
             rgba(255,255,255,.08) 1px,
@@ -178,12 +161,11 @@ body {
 }
 
 
-/* =================================
-   CURBS
-================================= */
+/* ================================
+   RED WHITE CURB
+================================ */
 
 .curb {
-
     position: absolute;
 
     top: 0;
@@ -211,16 +193,13 @@ body {
         infinite;
 }
 
-
 .curb-left {
     left: 2px;
 }
 
-
 .curb-right {
     right: 2px;
 }
-
 
 @keyframes curbMove {
 
@@ -237,12 +216,11 @@ body {
 }
 
 
-/* =================================
-   LANE MARKINGS
-================================= */
+/* ================================
+   LANES
+================================ */
 
 .lane {
-
     position: absolute;
 
     top: -120px;
@@ -264,21 +242,17 @@ body {
         infinite;
 }
 
-
 .lane-1 {
     left: 33.33%;
 }
-
 
 .lane-2 {
     left: 50%;
 }
 
-
 .lane-3 {
     left: 66.66%;
 }
-
 
 @keyframes laneMove {
 
@@ -295,12 +269,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    TREES
-================================= */
+================================ */
 
 .tree {
-
     position: absolute;
 
     font-size: 35px;
@@ -315,7 +288,7 @@ body {
 }
 
 
-/* LEFT */
+/* LEFT TREES */
 
 .t1 {
     left: 15%;
@@ -353,7 +326,7 @@ body {
 }
 
 
-/* RIGHT */
+/* RIGHT TREES */
 
 .t8 {
     right: 15%;
@@ -391,12 +364,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    CAR
-================================= */
+================================ */
 
 .car {
-
     position: absolute;
 
     width: 42px;
@@ -411,12 +383,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    CAR BODY
-================================= */
+================================ */
 
 .car-shape {
-
     position: absolute;
 
     left: 50%;
@@ -450,12 +421,11 @@ body {
 }
 
 
-/* =================================
-   PLAYER CAR
-================================= */
+/* ================================
+   PLAYER
+================================ */
 
 .player {
-
     left: 50%;
 
     bottom: 90px;
@@ -463,13 +433,11 @@ body {
     z-index: 100;
 
     transition:
-        left .08s linear,
-        bottom .08s linear;
+        left .04s linear,
+        bottom .04s linear;
 }
 
-
 .player .car-shape {
-
     background:
         linear-gradient(
             90deg,
@@ -483,12 +451,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    ENEMY COLORS
-================================= */
+================================ */
 
 .red .car-shape {
-
     background:
         linear-gradient(
             90deg,
@@ -498,9 +465,7 @@ body {
         );
 }
 
-
 .cyan .car-shape {
-
     background:
         linear-gradient(
             90deg,
@@ -510,9 +475,7 @@ body {
         );
 }
 
-
 .orange .car-shape {
-
     background:
         linear-gradient(
             90deg,
@@ -522,9 +485,7 @@ body {
         );
 }
 
-
 .green .car-shape {
-
     background:
         linear-gradient(
             90deg,
@@ -535,12 +496,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    WINDOWS
-================================= */
+================================ */
 
 .window {
-
     position: absolute;
 
     left: 50%;
@@ -566,32 +526,24 @@ body {
     z-index: 5;
 }
 
-
 .window.front {
-
     top: 10px;
-
     height: 19px;
 }
 
-
 .window.back {
-
     bottom: 10px;
-
     height: 13px;
 
-    background:
-        #18252b;
+    background: #18252b;
 }
 
 
-/* =================================
+/* ================================
    LIGHTS
-================================= */
+================================ */
 
 .light {
-
     position: absolute;
 
     width: 6px;
@@ -608,37 +560,30 @@ body {
         rgba(255,255,180,.8);
 }
 
-
 .left-light {
-
     left: 3px;
     top: 4px;
 }
 
-
 .right-light {
-
     right: 3px;
     top: 4px;
 }
 
 
-/* =================================
-   REAR LIGHTS
-================================= */
+/* ================================
+   REAR LIGHT
+================================ */
 
 .car-shape::after {
-
     content: "";
 
     position: absolute;
 
     bottom: 3px;
-
     left: 4px;
 
     width: 21px;
-
     height: 4px;
 
     border-radius: 2px;
@@ -647,12 +592,11 @@ body {
 }
 
 
-/* =================================
-   HUD
-================================= */
+/* ================================
+   TOP HUD
+================================ */
 
 .top-bar {
-
     position: absolute;
 
     top: 12px;
@@ -666,7 +610,7 @@ body {
     display: flex;
 
     justify-content:
-        space-between;
+        center;
 
     align-items:
         center;
@@ -676,9 +620,7 @@ body {
     z-index: 1000;
 }
 
-
 .stat {
-
     min-width: 105px;
 
     padding: 8px 12px;
@@ -698,9 +640,7 @@ body {
         blur(5px);
 }
 
-
 .stat span {
-
     display: block;
 
     font-size: 9px;
@@ -712,47 +652,68 @@ body {
     letter-spacing: 1px;
 }
 
-
 .stat strong {
-
     font-size: 16px;
 }
 
-
 .stat small {
-
     font-size: 8px;
-
     color: #aaa;
 }
 
 
-.pause-btn {
+/* ================================
+   PAUSE BUTTON
+================================ */
 
+.pause-btn,
+.quit-btn {
     width: 45px;
     height: 45px;
 
-    border: 1px solid #777;
+    border:
+        1px solid #777;
 
     border-radius: 8px;
 
-    background:
-        rgba(0,0,0,.75);
-
     color: white;
 
-    font-size: 17px;
+    font-size: 18px;
+
+    font-weight: bold;
 
     cursor: pointer;
 }
 
+.pause-btn {
+    background:
+        rgba(0,0,0,.75);
+}
 
-/* =================================
+.quit-btn {
+    background:
+        rgba(130,0,0,.85);
+}
+
+.pause-btn:hover {
+    background: #333;
+}
+
+.quit-btn:hover {
+    background: #e02020;
+}
+
+.pause-btn:active,
+.quit-btn:active {
+    transform: scale(.92);
+}
+
+
+/* ================================
    DISTANCE
-================================= */
+================================ */
 
 .distance-box {
-
     position: absolute;
 
     bottom: 15px;
@@ -770,9 +731,7 @@ body {
     color: white;
 }
 
-
 .distance-box span {
-
     display: block;
 
     font-size: 9px;
@@ -780,19 +739,16 @@ body {
     color: #f4d500;
 }
 
-
 .distance-box strong {
-
     font-size: 16px;
 }
 
 
-/* =================================
+/* ================================
    CONTROLS
-================================= */
+================================ */
 
 .controls {
-
     position: absolute;
 
     right: 18px;
@@ -808,9 +764,7 @@ body {
     gap: 6px;
 }
 
-
 .control {
-
     width: 48px;
     height: 48px;
 
@@ -829,26 +783,23 @@ body {
 
     cursor: pointer;
 
-    touch-action: manipulation;
+    touch-action:
+        manipulation;
 }
 
-
 .control:active {
-
-    transform:
-        scale(.92);
+    transform: scale(.92);
 
     background:
         rgba(255,255,255,.2);
 }
 
 
-/* =================================
-   FULL SCREENS
-================================= */
+/* ================================
+   SCREENS
+================================ */
 
 .screen {
-
     position: absolute;
 
     inset: 0;
@@ -873,26 +824,21 @@ body {
 }
 
 
-/* =================================
-   START
-================================= */
+/* ================================
+   START SCREEN
+================================ */
 
 .start-content {
-
     padding: 30px;
 }
 
-
 .logo-car {
-
     font-size: 65px;
 
     margin-bottom: 10px;
 }
 
-
 .start-content h1 {
-
     font-size:
         clamp(45px, 9vw, 85px);
 
@@ -903,17 +849,13 @@ body {
     font-weight: 900;
 }
 
-
 .start-content h1 span {
-
     display: block;
 
     color: #ff3030;
 }
 
-
 .start-content p {
-
     margin-top: 18px;
 
     color: #aaa;
@@ -924,12 +866,11 @@ body {
 }
 
 
-/* =================================
+/* ================================
    MAIN BUTTON
-================================= */
+================================ */
 
 .main-btn {
-
     margin-top: 30px;
 
     padding: 15px 35px;
@@ -958,22 +899,21 @@ body {
     box-shadow:
         0 8px 25px
         rgba(255,0,0,.25);
+
+    transition: .2s;
 }
 
-
 .main-btn:hover {
-
     transform:
         translateY(-2px);
 }
 
 
-/* =================================
+/* ================================
    INSTRUCTIONS
-================================= */
+================================ */
 
 .instructions {
-
     margin-top: 25px;
 
     display: flex;
@@ -990,27 +930,22 @@ body {
 }
 
 
-/* =================================
+/* ================================
    PAUSE
-================================= */
+================================ */
 
 .pause-screen,
 .gameover-screen {
-
     display: none;
 }
 
-
 .pause-screen.show,
 .gameover-screen.show {
-
     display: flex;
 }
 
-
 .pause-card,
 .gameover-card {
-
     width:
         min(400px, 90vw);
 
@@ -1018,8 +953,7 @@ body {
 
     border-radius: 15px;
 
-    background:
-        #111;
+    background: #111;
 
     border:
         1px solid #444;
@@ -1029,25 +963,20 @@ body {
         rgba(0,0,0,.7);
 }
 
-
 .pause-card h2 {
-
     font-size: 45px;
 }
 
 
-/* =================================
+/* ================================
    GAME OVER
-================================= */
+================================ */
 
 .crash-icon {
-
     font-size: 65px;
 }
 
-
 .gameover-card h1 {
-
     margin-top: 5px;
 
     font-size: 42px;
@@ -1055,17 +984,13 @@ body {
     color: #ff3030;
 }
 
-
 .gameover-card p {
-
     color: #888;
 
     margin-top: 8px;
 }
 
-
 .result {
-
     display: flex;
 
     justify-content: center;
@@ -1075,9 +1000,7 @@ body {
     margin-top: 25px;
 }
 
-
 .result span {
-
     display: block;
 
     color: #777;
@@ -1085,9 +1008,7 @@ body {
     font-size: 10px;
 }
 
-
 .result strong {
-
     display: block;
 
     margin-top: 5px;
@@ -1098,95 +1019,79 @@ body {
 }
 
 
-/* =================================
+/* ================================
    MOBILE
-================================= */
+================================ */
 
 @media (max-width: 700px) {
 
     .world {
-
         width: 100vw;
     }
 
-
     .grass {
-
         width: 15%;
     }
 
-
     .road {
-
         left: 15%;
         right: 15%;
     }
 
-
-    .stat {
-
-        min-width: 72px;
-
-        padding:
-            6px 8px;
+    .top-bar {
+        width: 98vw;
+        gap: 4px;
     }
 
+    .stat {
+        min-width: 68px;
+
+        padding:
+            6px 7px;
+    }
 
     .stat span {
-
         font-size: 8px;
     }
 
-
     .stat strong {
-
         font-size: 12px;
     }
 
-
-    .pause-btn {
-
+    .pause-btn,
+    .quit-btn {
         width: 38px;
         height: 38px;
+
+        font-size: 15px;
     }
 
-
     .car {
-
         width: 38px;
         height: 72px;
     }
 
-
     .car-shape {
-
         width: 29px;
         height: 65px;
     }
 
-
     .controls {
-
         right: 8px;
-
         bottom: 10px;
 
         grid-template-columns:
             repeat(4, 42px);
     }
 
-
     .control {
-
         width: 42px;
         height: 42px;
 
         font-size: 20px;
     }
 
-
     .instructions {
-
         flex-direction: column;
 
         gap: 7px;
