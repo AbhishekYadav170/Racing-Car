@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Street Racing</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="game">
+
+
+    <!-- =========================
+         TOP HUD
+    ========================== -->
+
+    <div class="top-bar">
+
+        <div class="stat">
+            <span>TIME</span>
+            <strong id="time">
+                00:00
+            </strong>
+        </div>
+
+
+        <div class="stat">
+            <span>SPEED</span>
+
+            <strong>
+                <b id="speed">0</b>
+                <small>KM/H</small>
+            </strong>
+        </div>
+
+
+        <div class="stat">
+            <span>SCORE</span>
+
+            <strong id="score">
+                0
+            </strong>
+        </div>
+
+
+        <button
+            id="pauseBtn"
+            class="pause-btn"
+        >
+            ❚❚
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         RACING WORLD
+    ========================== -->
+
+    <div
+        class="world"
+        id="world"
+    >
+
+
+        <!-- LEFT GRASS -->
+
+        <div class="grass left-grass">
+
+            <span class="tree t1">🌳</span>
+            <span class="tree t2">🌲</span>
+            <span class="tree t3">🌳</span>
+            <span class="tree t4">🌲</span>
+            <span class="tree t5">🌳</span>
+            <span class="tree t6">🌲</span>
+            <span class="tree t7">🌳</span>
+
+        </div>
+
+
+
+        <!-- =====================
+             ROAD
+        ====================== -->
+
+        <div
+            class="road"
+            id="road"
+        >
+
+
+            <!-- RED WHITE CURBS -->
+
+            <div class="curb curb-left"></div>
+
+            <div class="curb curb-right"></div>
+
+
+
+            <!-- LANE MARKINGS -->
+
+            <div class="lane lane-1"></div>
+
+            <div class="lane lane-2"></div>
+
+            <div class="lane lane-3"></div>
+
+
+
+            <!-- =================
+                 ENEMY CARS
+            ================== -->
+
+            <div
+                class="car enemy red"
+                id="enemy1"
+            >
+
+                <div class="car-shape">
+
+                    <div class="window front"></div>
+
+                    <div class="window back"></div>
+
+                    <div class="light left-light"></div>
+
+                    <div class="light right-light"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="car enemy cyan"
+                id="enemy2"
+            >
+
+                <div class="car-shape">
+
+                    <div class="window front"></div>
+
+                    <div class="window back"></div>
+
+                    <div class="light left-light"></div>
+
+                    <div class="light right-light"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="car enemy orange"
+                id="enemy3"
+            >
+
+                <div class="car-shape">
+
+                    <div class="window front"></div>
+
+                    <div class="window back"></div>
+
+                    <div class="light left-light"></div>
+
+                    <div class="light right-light"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="car enemy green"
+                id="enemy4"
+            >
+
+                <div class="car-shape">
+
+                    <div class="window front"></div>
+
+                    <div class="window back"></div>
+
+                    <div class="light left-light"></div>
+
+                    <div class="light right-light"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================
+                 PLAYER CAR
+            ================== -->
+
+            <div
+                class="car player"
+                id="player"
+            >
+
+                <div class="car-shape">
+
+                    <div class="window front"></div>
+
+                    <div class="window back"></div>
+
+                    <div class="light left-light"></div>
+
+                    <div class="light right-light"></div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- RIGHT GRASS -->
+
+        <div class="grass right-grass">
+
+            <span class="tree t8">🌳</span>
+            <span class="tree t9">🌲</span>
+            <span class="tree t10">🌳</span>
+            <span class="tree t11">🌲</span>
+            <span class="tree t12">🌳</span>
+            <span class="tree t13">🌲</span>
+            <span class="tree t14">🌳</span>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         DISTANCE
+    ========================== -->
+
+    <div class="distance-box">
+
+        <span>DISTANCE</span>
+
+        <strong>
+            <b id="distance">0.00</b>
+            KM
+        </strong>
+
+    </div>
+
+
+
+    <!-- =========================
+         MOBILE CONTROLS
+    ========================== -->
+
+    <div class="controls">
+
+
+        <button
+            class="control"
+            id="leftBtn"
+        >
+            ←
+        </button>
+
+
+        <button
+            class="control"
+            id="upBtn"
+        >
+            ↑
+        </button>
+
+
+        <button
+            class="control"
+            id="downBtn"
+        >
+            ↓
+        </button>
+
+
+        <button
+            class="control"
+            id="rightBtn"
+        >
+            →
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         START SCREEN
+    ========================== -->
+
+    <div
+        class="screen start-screen"
+        id="startScreen"
+    >
+
+        <div class="start-content">
+
+            <div class="logo-car">
+                🏎️
+            </div>
+
+            <h1>
+                STREET
+                <span>RACING</span>
+            </h1>
+
+            <p>
+                TOP DOWN RACING
+            </p>
+
+            <button
+                id="startBtn"
+                class="main-btn"
+            >
+                START RACE
+            </button>
+
+            <div class="instructions">
+
+                <span>
+                    ↑ ↓
+                    ACCELERATE / BRAKE
+                </span>
+
+                <span>
+                    ← →
+                    STEER
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         PAUSE SCREEN
+    ========================== -->
+
+    <div
+        class="screen pause-screen"
+        id="pauseScreen"
+    >
+
+        <div class="pause-card">
+
+            <h2>
+                PAUSED
+            </h2>
+
+            <button
+                id="resumeBtn"
+                class="main-btn"
+            >
+                RESUME
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         GAME OVER
+    ========================== -->
+
+    <div
+        class="screen gameover-screen"
+        id="gameOverScreen"
+    >
+
+        <div class="gameover-card">
+
+            <div class="crash-icon">
+                💥
+            </div>
+
+            <h1>
+                GAME OVER
+            </h1>
+
+            <p>
+                YOUR CAR CRASHED
+            </p>
+
+
+            <div class="result">
+
+                <div>
+                    <span>SCORE</span>
+
+                    <strong id="finalScore">
+                        0
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>DISTANCE</span>
+
+                    <strong id="finalDistance">
+                        0.00 KM
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <button
+                id="restartBtn"
+                class="main-btn"
+            >
+                RACE AGAIN
+            </button>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #292d35;
+}
+
+
+/* =================================
+   GAME
+================================= */
+
+.game {
+
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #292d35;
+
+    user-select: none;
+}
+
+
+/* =================================
+   WORLD
+================================= */
+
+.world {
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: min(700px, 100vw);
+
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #4d9624;
+}
+
+
+/* =================================
+   GRASS
+================================= */
+
+.grass {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 17%;
+
+    overflow: hidden;
+
+    background-color: #4d9624;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            #37791a 0 3px,
+            transparent 4px
+        ),
+
+        radial-gradient(
+            circle,
+            #6bad2d 0 2px,
+            transparent 3px
+        );
+
+    background-size:
+        38px 42px,
+        28px 35px;
+
+    z-index: 1;
+}
+
+
+.left-grass {
+    left: 0;
+}
+
+
+.right-grass {
+    right: 0;
+}
+
+
+/* =================================
+   ROAD
+================================= */
+
+.road {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    left: 17%;
+    right: 17%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #555a5e,
+            #606569 50%,
+            #555a5e
+        );
+
+    border-left:
+        4px solid #777;
+
+    border-right:
+        4px solid #777;
+
+    z-index: 10;
+}
+
+
+/* =================================
+   ROAD TEXTURE
+================================= */
+
+.road::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.08) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        18px 18px;
+
+    opacity: .35;
+
+    z-index: 1;
+}
+
+
+/* =================================
+   CURBS
+================================= */
+
+.curb {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 9px;
+
+    z-index: 30;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+
+            #e3222a 0px,
+            #e3222a 18px,
+
+            #ffffff 18px,
+            #ffffff 36px
+        );
+
+    animation:
+        curbMove
+        .32s
+        linear
+        infinite;
+}
+
+
+.curb-left {
+    left: 2px;
+}
+
+
+.curb-right {
+    right: 2px;
+}
+
+
+@keyframes curbMove {
+
+    from {
+        background-position:
+            0 0;
+    }
+
+    to {
+        background-position:
+            0 54px;
+    }
+
+}
+
+
+/* =================================
+   LANE MARKINGS
+================================= */
+
+.lane {
+
+    position: absolute;
+
+    top: -120px;
+
+    width: 4px;
+
+    height: 80px;
+
+    background: #eeeeee;
+
+    opacity: .9;
+
+    z-index: 8;
+
+    animation:
+        laneMove
+        .5s
+        linear
+        infinite;
+}
+
+
+.lane-1 {
+    left: 33.33%;
+}
+
+
+.lane-2 {
+    left: 50%;
+}
+
+
+.lane-3 {
+    left: 66.66%;
+}
+
+
+@keyframes laneMove {
+
+    from {
+        transform:
+            translateY(-120px);
+    }
+
+    to {
+        transform:
+            translateY(100vh);
+    }
+
+}
+
+
+/* =================================
+   TREES
+================================= */
+
+.tree {
+
+    position: absolute;
+
+    font-size: 35px;
+
+    z-index: 5;
+
+    filter:
+        drop-shadow(
+            3px 4px 3px
+            rgba(0,0,0,.35)
+        );
+}
+
+
+/* LEFT */
+
+.t1 {
+    left: 15%;
+    top: 4%;
+}
+
+.t2 {
+    left: 58%;
+    top: 17%;
+}
+
+.t3 {
+    left: 18%;
+    top: 31%;
+}
+
+.t4 {
+    left: 60%;
+    top: 46%;
+}
+
+.t5 {
+    left: 12%;
+    top: 61%;
+}
+
+.t6 {
+    left: 55%;
+    top: 77%;
+}
+
+.t7 {
+    left: 22%;
+    top: 91%;
+}
+
+
+/* RIGHT */
+
+.t8 {
+    right: 15%;
+    top: 8%;
+}
+
+.t9 {
+    right: 58%;
+    top: 22%;
+}
+
+.t10 {
+    right: 17%;
+    top: 37%;
+}
+
+.t11 {
+    right: 58%;
+    top: 51%;
+}
+
+.t12 {
+    right: 13%;
+    top: 67%;
+}
+
+.t13 {
+    right: 55%;
+    top: 82%;
+}
+
+.t14 {
+    right: 20%;
+    top: 94%;
+}
+
+
+/* =================================
+   CAR
+================================= */
+
+.car {
+
+    position: absolute;
+
+    width: 42px;
+    height: 78px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 50;
+
+    pointer-events: none;
+}
+
+
+/* =================================
+   CAR BODY
+================================= */
+
+.car-shape {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 31px;
+    height: 69px;
+
+    border-radius:
+        10px
+        10px
+        7px
+        7px;
+
+    background: #e52a2a;
+
+    border:
+        2px solid #171717;
+
+    box-shadow:
+        0 5px 8px
+        rgba(0,0,0,.6),
+
+        inset 2px 0
+        rgba(255,255,255,.25);
+
+    z-index: 2;
+}
+
+
+/* =================================
+   PLAYER CAR
+================================= */
+
+.player {
+
+    left: 50%;
+
+    bottom: 90px;
+
+    z-index: 100;
+
+    transition:
+        left .08s linear,
+        bottom .08s linear;
+}
+
+
+.player .car-shape {
+
+    background:
+        linear-gradient(
+            90deg,
+            #174bb8 0%,
+            #2f78ff 50%,
+            #174bb8 100%
+        );
+
+    border-color:
+        #0a1d4b;
+}
+
+
+/* =================================
+   ENEMY COLORS
+================================= */
+
+.red .car-shape {
+
+    background:
+        linear-gradient(
+            90deg,
+            #9c1111,
+            #ef3030,
+            #9c1111
+        );
+}
+
+
+.cyan .car-shape {
+
+    background:
+        linear-gradient(
+            90deg,
+            #075c70,
+            #16afd0,
+            #075c70
+        );
+}
+
+
+.orange .car-shape {
+
+    background:
+        linear-gradient(
+            90deg,
+            #a63c00,
+            #ff741d,
+            #a63c00
+        );
+}
+
+
+.green .car-shape {
+
+    background:
+        linear-gradient(
+            90deg,
+            #116b27,
+            #2cb94d,
+            #116b27
+        );
+}
+
+
+/* =================================
+   WINDOWS
+================================= */
+
+.window {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #14242d,
+            #426170
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.3);
+
+    border-radius: 4px;
+
+    z-index: 5;
+}
+
+
+.window.front {
+
+    top: 10px;
+
+    height: 19px;
+}
+
+
+.window.back {
+
+    bottom: 10px;
+
+    height: 13px;
+
+    background:
+        #18252b;
+}
+
+
+/* =================================
+   LIGHTS
+================================= */
+
+.light {
+
+    position: absolute;
+
+    width: 6px;
+    height: 9px;
+
+    border-radius: 2px;
+
+    z-index: 10;
+
+    background: #fff4a0;
+
+    box-shadow:
+        0 0 5px
+        rgba(255,255,180,.8);
+}
+
+
+.left-light {
+
+    left: 3px;
+    top: 4px;
+}
+
+
+.right-light {
+
+    right: 3px;
+    top: 4px;
+}
+
+
+/* =================================
+   REAR LIGHTS
+================================= */
+
+.car-shape::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+
+    left: 4px;
+
+    width: 21px;
+
+    height: 4px;
+
+    border-radius: 2px;
+
+    background: #ef2020;
+}
+
+
+/* =================================
+   HUD
+================================= */
+
+.top-bar {
+
+    position: absolute;
+
+    top: 12px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: min(660px, 94vw);
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap: 8px;
+
+    z-index: 1000;
+}
+
+
+.stat {
+
+    min-width: 105px;
+
+    padding: 8px 12px;
+
+    background:
+        rgba(0,0,0,.72);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    border-radius: 7px;
+
+    color: white;
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+.stat span {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: #f4d500;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+.stat strong {
+
+    font-size: 16px;
+}
+
+
+.stat small {
+
+    font-size: 8px;
+
+    color: #aaa;
+}
+
+
+.pause-btn {
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #777;
+
+    border-radius: 8px;
+
+    background:
+        rgba(0,0,0,.75);
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+/* =================================
+   DISTANCE
+================================= */
+
+.distance-box {
+
+    position: absolute;
+
+    bottom: 15px;
+    left: 15px;
+
+    z-index: 1000;
+
+    padding: 8px 13px;
+
+    border-radius: 7px;
+
+    background:
+        rgba(0,0,0,.7);
+
+    color: white;
+}
+
+
+.distance-box span {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: #f4d500;
+}
+
+
+.distance-box strong {
+
+    font-size: 16px;
+}
+
+
+/* =================================
+   CONTROLS
+================================= */
+
+.controls {
+
+    position: absolute;
+
+    right: 18px;
+    bottom: 15px;
+
+    z-index: 1500;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 48px);
+
+    gap: 6px;
+}
+
+
+.control {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 9px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.35);
+
+    background:
+        rgba(0,0,0,.7);
+
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+.control:active {
+
+    transform:
+        scale(.92);
+
+    background:
+        rgba(255,255,255,.2);
+}
+
+
+/* =================================
+   FULL SCREENS
+================================= */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(10,10,12,.84);
+
+    backdrop-filter:
+        blur(4px);
+
+    color: white;
+
+    text-align: center;
+}
+
+
+/* =================================
+   START
+================================= */
+
+.start-content {
+
+    padding: 30px;
+}
+
+
+.logo-car {
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+}
+
+
+.start-content h1 {
+
+    font-size:
+        clamp(45px, 9vw, 85px);
+
+    line-height: .9;
+
+    letter-spacing: 5px;
+
+    font-weight: 900;
+}
+
+
+.start-content h1 span {
+
+    display: block;
+
+    color: #ff3030;
+}
+
+
+.start-content p {
+
+    margin-top: 18px;
+
+    color: #aaa;
+
+    letter-spacing: 5px;
+
+    font-size: 12px;
+}
+
+
+/* =================================
+   MAIN BUTTON
+================================= */
+
+.main-btn {
+
+    margin-top: 30px;
+
+    padding: 15px 35px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff2020,
+            #b90000
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(255,0,0,.25);
+}
+
+
+.main-btn:hover {
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =================================
+   INSTRUCTIONS
+================================= */
+
+.instructions {
+
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    color: #888;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   PAUSE
+================================= */
+
+.pause-screen,
+.gameover-screen {
+
+    display: none;
+}
+
+
+.pause-screen.show,
+.gameover-screen.show {
+
+    display: flex;
+}
+
+
+.pause-card,
+.gameover-card {
+
+    width:
+        min(400px, 90vw);
+
+    padding: 40px 25px;
+
+    border-radius: 15px;
+
+    background:
+        #111;
+
+    border:
+        1px solid #444;
+
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,.7);
+}
+
+
+.pause-card h2 {
+
+    font-size: 45px;
+}
+
+
+/* =================================
+   GAME OVER
+================================= */
+
+.crash-icon {
+
+    font-size: 65px;
+}
+
+
+.gameover-card h1 {
+
+    margin-top: 5px;
+
+    font-size: 42px;
+
+    color: #ff3030;
+}
+
+
+.gameover-card p {
+
+    color: #888;
+
+    margin-top: 8px;
+}
+
+
+.result {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    margin-top: 25px;
+}
+
+
+.result span {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 10px;
+}
+
+
+.result strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 23px;
+
+    color: white;
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+    .world {
+
+        width: 100vw;
+    }
+
+
+    .grass {
+
+        width: 15%;
+    }
+
+
+    .road {
+
+        left: 15%;
+        right: 15%;
+    }
+
+
+    .stat {
+
+        min-width: 72px;
+
+        padding:
+            6px 8px;
+    }
+
+
+    .stat span {
+
+        font-size: 8px;
+    }
+
+
+    .stat strong {
+
+        font-size: 12px;
+    }
+
+
+    .pause-btn {
+
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .car {
+
+        width: 38px;
+        height: 72px;
+    }
+
+
+    .car-shape {
+
+        width: 29px;
+        height: 65px;
+    }
+
+
+    .controls {
+
+        right: 8px;
+
+        bottom: 10px;
+
+        grid-template-columns:
+            repeat(4, 42px);
+    }
+
+
+    .control {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 20px;
+    }
+
+
+    .instructions {
+
+        flex-direction: column;
+
+        gap: 7px;
+    }
+
+}
